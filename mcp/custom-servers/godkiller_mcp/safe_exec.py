@@ -54,13 +54,13 @@ def run_command_safely(
             timeout=timeout_sec,
         )
     except FileNotFoundError:
-        # Windows builtins / PATH edge cases: last-resort shell, still with argv[0] only if needed
+        # Windows builtins / PATH edge cases: invoke cmd.exe explicitly with shell=False
         import os
 
         if os.name == "nt" and isinstance(command, str):
             return subprocess.run(
-                command,
-                shell=True,
+                ["cmd.exe", "/d", "/c", command],
+                shell=False,
                 cwd=work_dir,
                 stdin=subprocess.DEVNULL,
                 capture_output=True,

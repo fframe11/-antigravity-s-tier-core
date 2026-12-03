@@ -135,6 +135,7 @@ if (-not $SkipMcp) {
         $escapedMcpDir = $mcpDir.Replace('\', '\\')
         $finalConfig = $finalConfig.Replace("{{USER_HOME}}\\security_repos", $escapedMcpDir)
 
+        $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
         if ($MergeMcp -and (Test-Path $targetMcpConfig)) {
             $existingJson = Get-Content -Path $targetMcpConfig -Raw -Encoding UTF8 | ConvertFrom-Json
             $templateJson = $finalConfig | ConvertFrom-Json
@@ -146,10 +147,10 @@ if (-not $SkipMcp) {
                     $existingJson.mcpServers | Add-Member -MemberType NoteProperty -Name $prop.Name -Value $prop.Value
                 }
             }
-            $existingJson | ConvertTo-Json -Depth 10 | Set-Content -Path $targetMcpConfig -Encoding UTF8
+            [System.IO.File]::WriteAllText($targetMcpConfig, ($existingJson | ConvertTo-Json -Depth 10), $utf8NoBom)
             Write-Host "  -> Merged template MCP servers into existing $targetMcpConfig (existing keys preserved)" -ForegroundColor Green
         } else {
-            $finalConfig | Set-Content -Path $targetMcpConfig -Encoding UTF8
+            [System.IO.File]::WriteAllText($targetMcpConfig, $finalConfig, $utf8NoBom)
             Write-Host "  -> Successfully generated active $targetMcpConfig" -ForegroundColor Green
         }
     }

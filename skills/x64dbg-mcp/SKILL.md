@@ -1,4 +1,4 @@
-﻿---
+---
 name: x64dbg-mcp
 description: Control x64dbg debugger via Model Context Protocol (MCP) for native binary debugging, reverse engineering, memory inspection, breakpoints, register dumping, and execution tracing.
 ---

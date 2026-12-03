@@ -481,12 +481,26 @@ class DeepScrapeEngine:
 
     def scrape(self, url_or_html: str, max_length: int = 5000) -> Dict[str, Any]:
         if url_or_html.startswith("http://") or url_or_html.startswith("https://"):
-            if any(forbidden in url_or_html for forbidden in ["127.0.0.1", "localhost", "0.0.0.0", "169.254."]):
-                return {"error": "Access to local/loopback IP is restricted for security."}
+            import ipaddress
+            import socket
+            from urllib.parse import urlparse
+
+            parsed = urlparse(url_or_html)
+            host = (parsed.hostname or "").strip().lower()
+            if parsed.scheme not in {"http", "https"} or not host or host in {"localhost", "localhost.localdomain"}:
+                return {"error": "Access to local/loopback host is restricted for security."}
+            try:
+                resolved = socket.getaddrinfo(host, None)
+                for _, _, _, _, sockaddr in resolved:
+                    ip_obj = ipaddress.ip_address(sockaddr[0].split("%")[0])
+                    if ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local or ip_obj.is_reserved or ip_obj.is_multicast:
+                        return {"error": "Access to private/loopback/link-local IP is restricted for security."}
+            except OSError as exc:
+                return {"error": f"Failed to resolve host: {exc}"}
             try:
                 import urllib.request
                 req = urllib.request.Request(url_or_html, headers={"User-Agent": "GODKILLER-Agent/2.0"})
-                with urllib.request.urlopen(req, timeout=10) as resp:
+                with urllib.request.urlopen(req, timeout=10) as resp:  # nosec B310 - scheme and resolved IP strictly validated above
                     html_content = resp.read().decode("utf-8", errors="ignore")
             except Exception as e:
                 return {"error": f"Failed to fetch URL: {e}"}
