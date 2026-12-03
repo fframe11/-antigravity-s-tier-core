@@ -2,9 +2,17 @@
 # Automated Git Safety Net (Background Auto-Commit Watcher - Universal Template)
 # ==============================================================================
 param (
-    [string]$Path = $PSScriptRoot,
+    [string]$Path = "",
     [int]$DebounceSeconds = 5
 )
+
+if (-not $Path) {
+    if ($PSScriptRoot -match "\.gemini[\\/]templates") {
+        $Path = (Get-Location).Path
+    } else {
+        $Path = $PSScriptRoot
+    }
+}
 
 $ErrorActionPreference = "Continue"
 

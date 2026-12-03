@@ -13,13 +13,15 @@ SKILLS_DIR="$CONFIG_DIR/skills"
 TEMPLATES_DIR="$GEMINI_DIR/templates"
 PLUGINS_DIR="$CONFIG_DIR/plugins"
 MCP_DIR="$GEMINI_DIR/mcp-servers"
+SCRIPTS_DIR="$GEMINI_DIR/scripts"
+DOCS_DIR="$GEMINI_DIR/docs"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "[1/6] Setting up directory structures..."
-mkdir -p "$GEMINI_DIR" "$CONFIG_DIR" "$SKILLS_DIR" "$TEMPLATES_DIR" "$PLUGINS_DIR" "$MCP_DIR"
+mkdir -p "$GEMINI_DIR" "$CONFIG_DIR" "$SKILLS_DIR" "$TEMPLATES_DIR" "$PLUGINS_DIR" "$MCP_DIR" "$SCRIPTS_DIR" "$DOCS_DIR"
 
-echo "[2/6] Installing 160+ S-Tier Skills..."
+echo "[2/6] Installing 161+ S-Tier Skills..."
 if [ -d "$SCRIPT_DIR/skills" ]; then
     cp -r "$SCRIPT_DIR/skills/"* "$SKILLS_DIR/"
     echo "  -> Skills installed to $SKILLS_DIR"
@@ -49,6 +51,17 @@ if [ -d "$SCRIPT_DIR/rules" ]; then
             "$SCRIPT_DIR/rules/AGENTS.md" > "$GEMINI_DIR/AGENTS.md"
     fi
     echo "  -> Rules synced to $GEMINI_DIR (with user path auto-adapted)"
+fi
+
+if [ -d "$SCRIPT_DIR/scripts" ]; then
+    cp -r "$SCRIPT_DIR/scripts/"* "$SCRIPTS_DIR/"
+    chmod +x "$SCRIPTS_DIR/global_workflow_ops.py" 2>/dev/null || true
+    echo "  -> Machine-global scripts synced to $SCRIPTS_DIR"
+fi
+
+if [ -d "$SCRIPT_DIR/docs" ]; then
+    cp -r "$SCRIPT_DIR/docs/"* "$DOCS_DIR/"
+    echo "  -> On-demand reference docs synced to $DOCS_DIR"
 fi
 
 echo "[5/6] Installing Plugins..."

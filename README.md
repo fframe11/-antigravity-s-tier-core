@@ -1,6 +1,6 @@
 # Antigravity S-Tier: Enterprise AI Agent Ecosystem
 
-> **The Definitive Configuration, 160+ Skills Registry, 47 MCP Tool Schema Suites, Auto-Swarm Agent Workflow, and Guardrail Engine for Google Antigravity.**  
+> **The Definitive Configuration, 161+ Skills Registry, 47 MCP Tool Schema Suites, Machine-Global Auto-Swarm Agent Workflow, and Guardrail Engine for Google Antigravity.**  
 > Transform standard Antigravity into an elite Principal DevSecOps & Enterprise Full-Stack AI Engineer.
 
 ---
@@ -117,7 +117,8 @@ Bundled directly from [`strongerea-ops/Antigravity-Agent-Workflow-with-Auto-Swar
 
 ```
 antigravity-s-tier-core/
-├── skills/                     # 160+ Production-Grade Agent Skills
+├── skills/                     # 161+ Production-Grade Agent Skills
+│   ├── auto-swarm-workflow/    # Machine-global Auto-Swarm, 15 checkpoints & backup skill
 │   ├── five-source-frontend/   # 5-Source UI sourcing invariant (21st.dev, aceternity, etc.)
 │   ├── stitch/                 # Google Lab's @google/stitch design-first integration
 │   ├── human-dashboard-design/ # Enterprise BI & Admin layouts (Next-Shadcn)
@@ -129,18 +130,21 @@ antigravity-s-tier-core/
 │   ├── llm-security/           # OWASP LLM Top 10 & prompt injection defenses
 │   ├── 45+ SecuritySkills/     # Cloud, AppSec, IAM, Network, DevSecOps, Incident Response
 │   └── ... (150+ more, incl. anatomy, REA, x64dbg-mcp, mobile-automation, stealth-browser-mcp)
-├── rules/                      # Global Cognitive Invariants & Rules
-│   ├── GEMINI.md               # S-Tier Master Rules (Godkiller orchestration, UI invariants)
-│   ├── AGENTS.md               # Execution guidelines and invariant constraints
+├── rules/                      # Global Cognitive Invariants & Rules (strictly <= 24 KB each)
+│   ├── GEMINI.md               # Compact Master Rules (~12 KB, 100% Skill/MCP routing, 0% truncation)
+│   ├── AGENTS.md               # Compact Execution Contract (~3 KB)
 │   └── git-push-policy.md      # 4-layer Git Push safety and verification policy
-├── docs/                       # Definitive Technical & Cognitive Manuals
+├── docs/                       # Technical & On-Demand Reference Manuals
+│   ├── references/             # Deep checklists loaded only on demand (MCP, Adversarial, UI)
 │   ├── API_MISTAKES_AND_LESSONS.md # Fatal API mistakes, real postmortems & defense patterns
 │   └── COGNITIVE_PERSONA_ARCHITECTURE.md # 3-layer cognitive thinking reference & preview
 ├── lessons/                    # Epistemic Postmortems Database
 │   ├── lessons.db              # Godkiller memory SQLite database
 │   ├── lessons.json            # Human-readable export of validated architectural lessons
 │   └── ui_artifacts/           # 21 QA journey verification manifests
-├── scripts/                    # Helper Tooling & Knowledge Base Synchronization
+├── scripts/                    # Machine-Global Workflow & Knowledge Sync Tooling
+│   ├── global_workflow_ops.py  # Global Auto-Swarm backup, diff, rollback, 15 checkpoints & handoff
+│   ├── test_global_workflow_ops.py # Automated unit test suite for global_workflow_ops.py
 │   ├── clone_repos.py          # Parallel cloner for 24 architecture & security repos
 │   └── clone_more_repos.py     # Cloner for 16 agent evaluation & cloud-native repos
 ├── templates/                  # Automated Project Guardrails & Auto-Swarm Workflow

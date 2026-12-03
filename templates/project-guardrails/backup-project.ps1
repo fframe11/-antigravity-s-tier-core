@@ -2,12 +2,19 @@
 # Automated Offline Backup and Disaster Recovery Script (Universal Project Template)
 # ==============================================================================
 param (
+    [string]$TargetDir = "",
     [string]$BackupDir = "",
     [string]$ExternalBackupDir = ""
 )
 
 $ErrorActionPreference = "Stop"
-$ProjectRoot = $PSScriptRoot
+if ($TargetDir) {
+    $ProjectRoot = (Resolve-Path $TargetDir).Path
+} elseif ($PSScriptRoot -match "\.gemini[\\/]templates") {
+    $ProjectRoot = (Get-Location).Path
+} else {
+    $ProjectRoot = $PSScriptRoot
+}
 $ProjectName = (Get-Item $ProjectRoot).Name
 
 if (-not $BackupDir) {

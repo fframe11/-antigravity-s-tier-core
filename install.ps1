@@ -26,6 +26,8 @@ $skillsDir = Join-Path $configDir "skills"
 $templatesDir = Join-Path $geminiDir "templates"
 $pluginsDir = Join-Path $configDir "plugins"
 $mcpDir = Join-Path $geminiDir "mcp-servers"
+$scriptsDir = Join-Path $geminiDir "scripts"
+$docsDir = Join-Path $geminiDir "docs"
 
 $repoRoot = $PSScriptRoot
 
@@ -40,9 +42,11 @@ New-Item -ItemType Directory -Path $skillsDir -Force | Out-Null
 New-Item -ItemType Directory -Path $templatesDir -Force | Out-Null
 New-Item -ItemType Directory -Path $pluginsDir -Force | Out-Null
 New-Item -ItemType Directory -Path $mcpDir -Force | Out-Null
+New-Item -ItemType Directory -Path $scriptsDir -Force | Out-Null
+New-Item -ItemType Directory -Path $docsDir -Force | Out-Null
 
 # 1. Install Skills
-Write-Host "`n[2/6] Installing 160+ S-Tier Skills..." -ForegroundColor Yellow
+Write-Host "`n[2/6] Installing 161+ S-Tier Skills..." -ForegroundColor Yellow
 $srcSkills = Join-Path $repoRoot "skills"
 if (Test-Path $srcSkills) {
     Copy-Item -Path "$srcSkills\*" -Destination $skillsDir -Recurse -Force
@@ -62,15 +66,28 @@ if (Test-Path $srcTemplates) {
 Write-Host "`n[4/6] Installing Global Cognitive Rules & Invariants..." -ForegroundColor Yellow
 $srcRules = Join-Path $repoRoot "rules"
 if (Test-Path $srcRules) {
-    # Resolve '~' paths to active $userHome for native machine path compatibility
+    # Resolve '~' paths to active $userHome for native machine path compatibility (UTF-8 without BOM)
+    $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
     $rawGemini = Get-Content -Path "$srcRules\GEMINI.md" -Raw -Encoding UTF8
     $adaptedGemini = $rawGemini.Replace('~/.gemini', "$userHome\.gemini").Replace('~\\.gemini', "$userHome\.gemini").Replace('~/security_repos', "$userHome\security_repos").Replace('C:\Users\ffram', $userHome)
-    $adaptedGemini | Set-Content -Path "$geminiDir\GEMINI.md" -Encoding UTF8
+    [System.IO.File]::WriteAllText("$geminiDir\GEMINI.md", $adaptedGemini, $utf8NoBom)
 
     $rawAgents = Get-Content -Path "$srcRules\AGENTS.md" -Raw -Encoding UTF8
     $adaptedAgents = $rawAgents.Replace('~/.gemini', "$userHome\.gemini").Replace('~\\.gemini', "$userHome\.gemini").Replace('~/security_repos', "$userHome\security_repos").Replace('C:\Users\ffram', $userHome)
-    $adaptedAgents | Set-Content -Path "$geminiDir\AGENTS.md" -Encoding UTF8
+    [System.IO.File]::WriteAllText("$geminiDir\AGENTS.md", $adaptedAgents, $utf8NoBom)
     Write-Host "  -> Copied GEMINI.md and AGENTS.md to $geminiDir (with user path auto-adapted)" -ForegroundColor Green
+}
+
+# 3b. Install Machine-Global Scripts & On-Demand Reference Docs
+$srcScripts = Join-Path $repoRoot "scripts"
+if (Test-Path $srcScripts) {
+    Copy-Item -Path "$srcScripts\*" -Destination $scriptsDir -Recurse -Force
+    Write-Host "  -> Machine-global scripts synced to $scriptsDir" -ForegroundColor Green
+}
+$srcDocs = Join-Path $repoRoot "docs"
+if (Test-Path $srcDocs) {
+    Copy-Item -Path "$srcDocs\*" -Destination $docsDir -Recurse -Force
+    Write-Host "  -> On-demand reference docs synced to $docsDir" -ForegroundColor Green
 }
 
 # 4. Install Plugins
@@ -169,9 +186,10 @@ Write-Host "`n==========================================================" -Foreg
 Write-Host "  INSTALLATION COMPLETE! ANTIGRAVITY IS NOW S-TIER READY   " -ForegroundColor Green
 Write-Host "==========================================================" -ForegroundColor Green
 Write-Host "What's now active:" -ForegroundColor Cyan
-Write-Host "  [+] 160+ Production Skills (Frontend 5-Source, Stitch, OWASP, SecuritySkills, Semgrep, REA, x64dbg, Mobile, Stealth-Browser, etc.)"
-Write-Host "  [+] 14+ Native Antigravity Built-in Skills (agy-customizations, native_swarm, run-workflow, generative_ui, etc.)"
+Write-Host "  [+] 161+ Production Skills (Frontend 5-Source, Stitch, OWASP, SecuritySkills, Semgrep, REA, x64dbg, Mobile, Stealth-Browser, Auto-Swarm, etc.)"
+Write-Host "  [+] 15 Native Antigravity Built-in Skills (agy-customizations, native_swarm, run-workflow, generative_ui, etc.)"
 Write-Host "  [+] 47 MCP Tool Schema Suites (Godkiller, Stitch, Notion, Playwright, Semgrep, etc.)"
+Write-Host "  [+] Machine-Global Workflow Scripts (~/.gemini/scripts/global_workflow_ops.py) + On-Demand Docs (~/.gemini/docs/references/)"
 Write-Host "  [+] Auto-Swarm Agent Workflow Template (templates/agent-workflow-auto-swarm + init-auto-swarm-workflow.ps1)"
 Write-Host "  [+] 4-Layer Git Push Safety Policy (git-push-policy.md)"
 Write-Host "  [+] User Persona (Senior Dev Voice, Cognitive Thinking Reference & Archive)"

@@ -1,4 +1,4 @@
-# ==============================================================================
+﻿# ==============================================================================
 # Clean Client Delivery Packager & Immigration Checkpoint Gatekeeper
 # Supports:
 #   - Source Mode : Clean source code archive via git archive + .gitattributes
@@ -9,13 +9,20 @@
 param (
     [ValidateSet("Source", "Dist", "Both")]
     [string]$Mode = "Source",
+    [string]$TargetDir = "",
     [string]$OutputFile = "",
     [string]$DistPath = "dist",
     [switch]$AuditOnly
 )
 
 $ErrorActionPreference = "Stop"
-$ProjectRoot = $PSScriptRoot
+if ($TargetDir) {
+    $ProjectRoot = (Resolve-Path $TargetDir).Path
+} elseif ($PSScriptRoot -match "\.gemini[\\/]templates") {
+    $ProjectRoot = (Get-Location).Path
+} else {
+    $ProjectRoot = $PSScriptRoot
+}
 
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
