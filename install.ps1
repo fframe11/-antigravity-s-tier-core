@@ -42,7 +42,7 @@ New-Item -ItemType Directory -Path $pluginsDir -Force | Out-Null
 New-Item -ItemType Directory -Path $mcpDir -Force | Out-Null
 
 # 1. Install Skills
-Write-Host "`n[2/6] Installing 162+ S-Tier Skills..." -ForegroundColor Yellow
+Write-Host "`n[2/6] Installing 160+ S-Tier Skills..." -ForegroundColor Yellow
 $srcSkills = Join-Path $repoRoot "skills"
 if (Test-Path $srcSkills) {
     Copy-Item -Path "$srcSkills\*" -Destination $skillsDir -Recurse -Force
@@ -162,16 +162,16 @@ New-Item -ItemType Directory -Path $agSystemDir -Force | Out-Null
 $srcAgSystem = Join-Path $repoRoot "antigravity-system"
 if (Test-Path $srcAgSystem) {
     Copy-Item -Path "$srcAgSystem\*" -Destination $agSystemDir -Recurse -Force
-    Write-Host "  -> Antigravity MCP tool schemas (53 tool suites) & builtin skills deployed to $agSystemDir" -ForegroundColor Green
+    Write-Host "  -> Antigravity MCP tool schemas (47 tool suites) & builtin skills deployed to $agSystemDir" -ForegroundColor Green
 }
 
 Write-Host "`n==========================================================" -ForegroundColor Green
 Write-Host "  INSTALLATION COMPLETE! ANTIGRAVITY IS NOW S-TIER READY   " -ForegroundColor Green
 Write-Host "==========================================================" -ForegroundColor Green
 Write-Host "What's now active:" -ForegroundColor Cyan
-Write-Host "  [+] 162+ Production Skills (Frontend 5-Source, Stitch, OWASP, SecuritySkills, Semgrep, REA, x64dbg, Mobile, Stealth-Browser, etc.)"
+Write-Host "  [+] 160+ Production Skills (Frontend 5-Source, Stitch, OWASP, SecuritySkills, Semgrep, REA, x64dbg, Mobile, Stealth-Browser, etc.)"
 Write-Host "  [+] 14+ Native Antigravity Built-in Skills (agy-customizations, native_swarm, run-workflow, generative_ui, etc.)"
-Write-Host "  [+] 53 MCP Tool Schema Suites (Godkiller, Stitch, Blender, Roblox, Canva, Notion, Playwright, Semgrep, etc.)"
+Write-Host "  [+] 47 MCP Tool Schema Suites (Godkiller, Stitch, Notion, Playwright, Semgrep, etc.)"
 Write-Host "  [+] Auto-Swarm Agent Workflow Template (templates/agent-workflow-auto-swarm + init-auto-swarm-workflow.ps1)"
 Write-Host "  [+] 4-Layer Git Push Safety Policy (git-push-policy.md)"
 Write-Host "  [+] User Persona (Senior Dev Voice, Cognitive Thinking Reference & Archive)"
@@ -179,5 +179,5 @@ Write-Host "  [+] API Incident Lessons (lessons.db, sprint-1-auth-api-fix, BOLA/
 Write-Host "  [+] 21 UI Journey Verification Manifests (godkiller_data/arena/results/ui_artifacts)"
 Write-Host "  [+] Enterprise Guardrails (Mermaid Parity, AI-Slop Audits, Boundary Checks)"
 Write-Host "  [+] Global Persona & Anti-AI Template Rules (GEMINI.md / AGENTS.md)"
-Write-Host "  [+] Complete MCP Server Mesh (Godkiller, Notion, Canva, Semgrep, Playwright, etc.)"
+Write-Host "  [+] Complete MCP Server Mesh (Godkiller, Notion, Semgrep, Playwright, etc.)"
 Write-Host "`nTo verify, start Antigravity and ask: 'ตอนนี้ skill และ mcp ที่มีทั้งหมดมีอะไรบ้าง'`n"

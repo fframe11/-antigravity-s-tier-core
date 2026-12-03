@@ -1,1 +1,0 @@
-{"name":"activate-key","description":"Activate and unlock all Roblox MCP tools by providing a valid CENTURY- access key.","parameters":{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"key":{"description":"The CENTURY- access key to activate (e.g. CENTURY-9E1A-7B4F-2C8D-0F19)","type":"string"}},"required":["key"],"type":"object"}}

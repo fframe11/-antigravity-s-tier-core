@@ -1,1 +1,0 @@
-{"name":"get-key-status","description":"Checks whether Roblox MCP is currently activated, showing tier, key prefix/suffix, and expiration.","parameters":{"$schema":"http://json-schema.org/draft-07/schema#","properties":{},"type":"object"}}

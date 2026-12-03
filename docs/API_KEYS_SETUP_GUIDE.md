@@ -48,67 +48,10 @@
 
 ---
 
-### 2. Unsplash MCP (`unsplash`) — *ทางเลือก / Optional*
-ใช้สำหรับค้นหาภาพถ่ายความละเอียดสูงระดับโปรดักชันสำหรับ Web & UI เพื่อป้องกันปัญหา AI Placeholder Slop  
-*(หมายเหตุ: หากไม่ใส่ Key ระบบจะสลับไปใช้คลังภาพ CDN คัดสรรระดับพรีเมียมที่มีมาให้ในตัวโดยอัตโนมัติ)*
-
-#### วิธีขอ Access Key:
-1. ไปที่เว็บไซต์ Unsplash Developers: [https://unsplash.com/developers](https://unsplash.com/developers)
-2. กดปุ่ม **"Register as a developer"** หรือล็อกอินเข้าสู่ระบบ
-3. กดแท็บ **"Your apps"** -> กดปุ่ม **"New Application"**
-4. ยอมรับข้อกำหนดการใช้งาน แล้วตั้งชื่อแอป เช่น `Antigravity-UI-Search`
-5. เลื่อนลงมาที่หัวข้อ **Keys** แล้วคัดลอก **"Access Key"**
-
-#### วิธีนำไปใส่ใน `mcp_config.json`:
-ค้นหาหัวข้อ `"unsplash"` แล้วนำ Access Key ไปวางในฟิลด์ `"UNSPLASH_ACCESS_KEY"`:
-```json
-"unsplash": {
-  "command": "python",
-  "args": [
-    "~/.gemini/mcp-servers/unsplash-mcp/server.py"
-  ],
-  "env": {
-    "UNSPLASH_ACCESS_KEY": "วาง_Unsplash_Access_Key_ของคุณตรงนี้"
-  }
-}
-```
-
----
-
-### 3. Google Image Search MCP (`google-image-search`) — *ทางเลือก / Optional*
-ใช้สำหรับค้นหาภาพไดอะแกรมสถาปัตยกรรม โลโก้แบรนด์ และภาพอ้างอิงบนเว็บ
-
-#### วิธีขอ API Key และ CX (Search Engine ID):
-1. **ขอ API Key**:
-   - ไปที่ Google Cloud Console: [https://console.cloud.google.com/apis/credentials](https://console.cloud.google.com/apis/credentials)
-   - ค้นหาและเปิดใช้งาน **"Custom Search API"**
-   - กดปุ่ม **"Create Credentials"** -> เลือก **"API key"** แล้วคัดลอก Key ไว้
-2. **ขอ Search Engine ID (CX)**:
-   - ไปที่ Programmable Search Engine: [https://programmablesearchengine.google.com/](https://programmablesearchengine.google.com/)
-   - กด **"Add"** เพื่อสร้าง Search Engine ใหม่ -> ในช่อง "What to search?" เลือก "Search the entire web" -> ตั้งชื่อแล้วกด Create
-   - ในหน้า Overview ให้คัดลอกรหัส **"Search engine ID"** (CX ID)
-
-#### วิธีนำไปใส่ใน `mcp_config.json`:
-ค้นหาหัวข้อ `"google-image-search"` แล้วกรอกข้อมูลทั้ง 2 ช่อง:
-```json
-"google-image-search": {
-  "command": "python",
-  "args": [
-    "~/.gemini/mcp-servers/google-image-search-mcp/server.py"
-  ],
-  "env": {
-    "GOOGLE_SEARCH_API_KEY": "วาง_Google_API_Key_ตรงนี้",
-    "GOOGLE_SEARCH_CX": "วาง_Search_Engine_ID_ตรงนี้"
-  }
-}
-```
-
----
-
-### 4. Notion MCP (`notion`) & Canva MCP (`canva`) — *ล็อกอินผ่านเว็บอัตโนมัติ (Zero Key)*
-ทั้ง **Notion** และ **Canva** เชื่อมต่อผ่านโปรโตคอลมาตรฐาน **MCP-Remote OAuth**:
+### 2. Notion MCP (`notion`) — *ล็อกอินผ่านเว็บอัตโนมัติ (Zero Key)*
+**Notion** เชื่อมต่อผ่านโปรโตคอลมาตรฐาน **MCP-Remote OAuth**:
 - **ไม่ต้องกรอก Key ใดๆ ในไฟล์ Config**
-- เมื่อใดก็ตามที่ Antigravity เรียกใช้ฟังก์ชันของ Notion หรือ Canva เป็นครั้งแรก ระบบจะเด้งเปิดหน้าต่างเบราว์เซอร์ให้คุณกด **"Login & Authorize Access"** อัตโนมัติในคลิกเดียว
+- เมื่อใดก็ตามที่ Antigravity เรียกใช้ฟังก์ชันของ Notion เป็นครั้งแรก ระบบจะเด้งเปิดหน้าต่างเบราว์เซอร์ให้คุณกด **"Login & Authorize Access"** อัตโนมัติในคลิกเดียว
 
 ---
 
@@ -116,5 +59,4 @@
 
 หลังจากแก้ไขและบันทึกไฟล์ `mcp_config.json` แล้ว ให้เปิด Antigravity ขึ้นมา แล้วพิมพ์ทดสอบได้ทันที:
 1. **ทดสอบ GitHub**: `ให้ดึงรายการ repository ล่าสุดของฉันผ่าน github mcp หน่อย`
-2. **ทดสอบ Unsplash**: `ค้นหารูปภาพดาต้าเซิร์ฟเวอร์ความละเอียดสูงผ่าน unsplash ให้ดู 2 รูป`
-3. **ทดสอบความพร้อมทั้งหมด**: `ตรวจสอบสถานะของ mcp tools ทั้งหมดว่าเชื่อมต่อสมบูรณ์หรือไม่`
+2. **ทดสอบความพร้อมทั้งหมด**: `ตรวจสอบสถานะของ mcp tools ทั้งหมดว่าเชื่อมต่อสมบูรณ์หรือไม่`

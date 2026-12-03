@@ -142,11 +142,9 @@ When auditing frontend components or diffs, strictly verify that Gemini executed
   - **Staggered Entrances**: Orchestrate group items with `variants` (`staggerChildren: 0.05`) rather than applying uncoordinated bounce animations.
   - **Accessibility Invariant**: Always honor user motion preferences via `useReducedMotion()`. Never render bouncy, gratuitous entrance animations that induce motion sickness or delay user workflows.
 
-### 5.2 Zero-Placeholder Image Ingestion Protocol (`unsplash`, `google-image-search`)
+### 5.2 Zero-Placeholder Image Ingestion Protocol
 - **Ban on Generic Placeholders**: Strictly FORBIDDEN from using fake placeholder services (`via.placeholder.com`, `placehold.co`), generic local SVG gray boxes (`/placeholder.svg`), or blank un-rendered images in production components.
-- **Authentic Asset Discovery**:
-  - Call `unsplash` MCP (`search_photos`, `get_photo`) for editorial photography, workspace environments, and high-impact hero backgrounds.
-  - Call `google-image-search` MCP (`search_images`) for technical diagrams, architecture visuals, brand graphics, and product references.
+- **Authentic Asset Sourcing**: Use verified local project assets, intentional inline SVGs (`lucide-react`), or user-provided image URLs matching domain intent.
 - **Layout Shift Prevention (Anti-CLS)**: All ingested images MUST specify explicit dimensions (`width`, `height`), fixed bounding aspect ratios (`aspect-video`, `aspect-square`), and `object-cover` within overflow-hidden containers to guarantee zero Cumulative Layout Shift (CLS).
 
 ---
@@ -183,7 +181,7 @@ You must maintain a unified, fixed structural skeleton across all core layout pr
    - *If Educational / CEFR:* The dashboard focus shifts to task progression timelines, CEFR level markers (A1-C2), skill radars (Listening / Reading / Writing / Speaking), exam score registers, and academic imagery.
    - *If E-commerce / SaaS:* The exact same dashboard scaffold must swap charts to financial revenue trends, inventory stock bars, MRR/ARR, and checkout conversion targets.
    - *If DevSecOps / Cloud:* The exact same scaffold renders server telemetry, vulnerability matrices, container health, and latency percentiles.
-3. **Automated Asset Sourcing:** Always trigger `unsplash` and `google-image-search` MCPs alongside tree-shaken SVG icons (`lucide-react`) to load context-specific imagery matching the domain intent silently.
+3. **Automated Asset Sourcing:** Pair tree-shaken SVG icons (`lucide-react`) with authentic local or user-provided domain assets matching the domain intent silently.
 
 
 

@@ -19,7 +19,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 echo "[1/6] Setting up directory structures..."
 mkdir -p "$GEMINI_DIR" "$CONFIG_DIR" "$SKILLS_DIR" "$TEMPLATES_DIR" "$PLUGINS_DIR" "$MCP_DIR"
 
-echo "[2/6] Installing 162+ S-Tier Skills..."
+echo "[2/6] Installing 160+ S-Tier Skills..."
 if [ -d "$SCRIPT_DIR/skills" ]; then
     cp -r "$SCRIPT_DIR/skills/"* "$SKILLS_DIR/"
     echo "  -> Skills installed to $SKILLS_DIR"
