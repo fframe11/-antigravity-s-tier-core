@@ -1,0 +1,17 @@
+{
+  "name": "pm-orchestrator",
+  "displayName": "PM Multi-Agent Orchestrator",
+  "version": "1.0.0",
+  "description": "PM-Controlled Multi-Agent Development Architecture orchestrating Lead (ChatGPT Desktop) and DEV (Antigravity IDE Native Cascade) via MCP Gateway.",
+  "author": {
+    "name": "Enterprise Architecture Team"
+  },
+  "keywords": [
+    "multi-agent",
+    "pm",
+    "orchestrator",
+    "cascade",
+    "lead",
+    "dev"
+  ]
+}

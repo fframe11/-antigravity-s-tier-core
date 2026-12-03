@@ -1,0 +1,1 @@
+{"name":"workflow_verify_audit","description":"Verify the local audit hash chain.","parameters":{"additionalProperties":false,"properties":{},"required":[],"type":"object"}}

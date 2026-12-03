@@ -1,0 +1,1 @@
+{"name":"workflow_get_task","description":"Read one task and its evidence.","parameters":{"additionalProperties":false,"properties":{"task_id":{"minLength":1,"type":"string"}},"required":["task_id"],"type":"object"}}

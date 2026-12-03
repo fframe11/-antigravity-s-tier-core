@@ -1,0 +1,1 @@
+{"name":"list_active_jobs","description":"List active, pending, completed, cancelled, or failed subagent jobs.","parameters":{"properties":{"limit":{"default":10,"description":"Maximum number of recent jobs to return.","type":"integer"}},"type":"object"}}

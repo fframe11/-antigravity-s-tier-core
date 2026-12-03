@@ -1,0 +1,1 @@
+{"name":"workflow_acknowledge","description":"Acknowledge an owned mailbox message.","parameters":{"additionalProperties":false,"properties":{"message_id":{"minimum":1,"type":"integer"}},"required":["message_id"],"type":"object"}}

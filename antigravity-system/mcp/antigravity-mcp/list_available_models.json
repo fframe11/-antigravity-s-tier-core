@@ -1,0 +1,1 @@
+{"name":"list_available_models","description":"List the live models currently available from the connected Antigravity IDE session. Call this before dispatch_gemini_agent when you do not already know an exact, currently-live model name.","parameters":{"properties":{},"type":"object"}}

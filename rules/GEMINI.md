@@ -22,6 +22,10 @@ Whenever opening, initializing, or working in ANY project workspace:
 2. **Automatic Self-Scaffolding (Zero-Human-Intervention)**: If ANY of these guardrails are missing, you MUST automatically run:
    `powershell -ExecutionPolicy Bypass -File "~/.gemini\templates\init-guardrails.ps1"`
    or copy them from `~/.gemini\templates\project-guardrails\` on Step 1 BEFORE writing any project feature code. You are FORBIDDEN from waiting for the human to ask or remind you to install guardrails. Every project must be born with S-Tier guardrails.
+3. **Auto-Swarm Agent Workflow Template (`Antigravity-Agent-Workflow-with-Auto-Swarm`)**:
+   - The standalone pure-workflow kit (`strongerea-ops/Antigravity-Agent-Workflow-with-Auto-Swarm`) is bundled in `~/.gemini\templates\agent-workflow-auto-swarm\` (including `AGENTS.md`, `.agents/` 4-role team `@lead`/`@builder`/`@verifier`/`@researcher`, 2-pool Auto-Swarm & Auto-Effort matrix, Rolling 15 Checkpoints, Pre-Action Backup + SHA-256 Rollback, `/approve`, `/handoff`, `/compact` alerts, `/no-code`, `/no-detail`, `hooks.json`, `MANUAL_TH.md`, and `MANUAL_EN.md`).
+   - Whenever starting or onboarding a project that requests or benefits from this structured Auto-Swarm Agent Workflow, scaffold it into the project root with:
+     `powershell -ExecutionPolicy Bypass -File "~/.gemini\templates\init-auto-swarm-workflow.ps1" -TargetDir "."` (or pass `-WithAutoSwarm` to `init-guardrails.ps1`), then run `python .agents/scripts/workflow_ops.py check-placeholders` and `python .agents/scripts/verify_workflow.py`.
 
 ### 0.2 Executive Bypass Protocol (Lead / Client Override)
 - **Absolute Priority of Human Lead**: If the human user explicitly prefixes any instruction or task with `"LEAD ORDER:"` or `"à¸•à¸²à¸¡à¸ªà¸±à¹ˆà¸‡ LEAD:"`:

@@ -1,0 +1,1 @@
+{"name":"check_agent_job","description":"Check the status, logs, duration, and output of a dispatched agent job.","parameters":{"properties":{"job_id":{"description":"The job ID returned from dispatch_gemini_agent (e.g. 'agy-1a2b3c4d').","type":"string"}},"required":["job_id"],"type":"object"}}

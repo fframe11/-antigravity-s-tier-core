@@ -19,7 +19,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 echo "[1/6] Setting up directory structures..."
 mkdir -p "$GEMINI_DIR" "$CONFIG_DIR" "$SKILLS_DIR" "$TEMPLATES_DIR" "$PLUGINS_DIR" "$MCP_DIR"
 
-echo "[2/6] Installing 98+ S-Tier Skills..."
+echo "[2/6] Installing 162+ S-Tier Skills..."
 if [ -d "$SCRIPT_DIR/skills" ]; then
     cp -r "$SCRIPT_DIR/skills/"* "$SKILLS_DIR/"
     echo "  -> Skills installed to $SKILLS_DIR"
@@ -28,7 +28,8 @@ fi
 echo "[3/6] Installing Guardrails & Templates..."
 if [ -d "$SCRIPT_DIR/templates" ]; then
     cp -r "$SCRIPT_DIR/templates/"* "$TEMPLATES_DIR/"
-    echo "  -> Templates installed to $TEMPLATES_DIR"
+    chmod +x "$TEMPLATES_DIR/init-auto-swarm-workflow.sh" 2>/dev/null || true
+    echo "  -> Templates (Guardrails + Auto-Swarm Agent Workflow) installed to $TEMPLATES_DIR"
 fi
 
 echo "[4/6] Installing Global Rules (GEMINI.md & AGENTS.md)..."

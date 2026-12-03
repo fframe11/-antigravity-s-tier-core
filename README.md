@@ -1,6 +1,6 @@
 # Antigravity S-Tier: Enterprise AI Agent Ecosystem
 
-> **The Definitive Configuration, 98+ Skills Registry, MCP Server Mesh, and Guardrail Engine for Google Antigravity.**  
+> **The Definitive Configuration, 162+ Skills Registry, 53 MCP Tool Schema Suites, Auto-Swarm Agent Workflow, and Guardrail Engine for Google Antigravity.**  
 > Transform standard Antigravity into an elite Principal DevSecOps & Enterprise Full-Stack AI Engineer.
 
 ---
@@ -21,13 +21,14 @@
 
 2. ปรับแต่ง Path ให้ตรงกับเครื่องปัจจุบันโดยอัตโนมัติ (Zero Hardcoded Paths):
    - สคริปต์จะแปลง Path ทั้งหมดใน GEMINI.md, AGENTS.md, และ mcp_config.json ให้แมปตรงกับ User Profile ของเครื่องนี้อัตโนมัติ ห้ามมี path ชี้ไปที่เครื่องเดิมหรือ username อื่น
-   - ติดตั้ง 153+ S-Tier Skills (Frontend 5-Source, Stitch, Human Dashboard, OWASP, Security Hardening, etc.) ลงใน ~/.gemini/config/skills/
-   - ติดตั้ง 33 MCP Tool Schema Suites (317 JSON files) และ 4 Built-in Skills ลงใน ~/.gemini/antigravity/
+   - ติดตั้ง 162+ S-Tier Skills (Frontend 5-Source, Stitch, Human Dashboard, OWASP, Security Hardening, REA, x64dbg, Mobile, Stealth-Browser, etc.) ลงใน ~/.gemini/config/skills/
+   - ติดตั้ง 53 MCP Tool Schema Suites และ 14+ Built-in Skills (รวม native_swarm, run-workflow) ลงใน ~/.gemini/antigravity/
+   - ติดตั้ง Auto-Swarm Agent Workflow Template (จาก strongerea-ops/Antigravity-Agent-Workflow-with-Auto-Swarm) ลงใน ~/.gemini/templates/agent-workflow-auto-swarm/ พร้อมสคริปต์ init-auto-swarm-workflow.ps1 / .sh
    - ติดตั้ง User Persona (เสียงวิศวกรอาวุโสสมจริง), กฎ Universal Bot Template Ban, และ 4-Layer Git Push Policy
    - ซิงค์บทเรียนข้อผิดพลาดระบบ (lessons.db / 21 UI journey manifests) เข้าสู่ godkiller_data
 
 3. เมื่อติดตั้งเสร็จ ให้รันตรวจสอบสถานะ:
-   - สแกนดูว่า ~/.gemini/config/skills/ มีครบ 153 skills หรือไม่
+   - สแกนดูว่า ~/.gemini/config/skills/ มีครบ 162 skills หรือไม่
    - ตรวจสอบว่าไฟล์ GEMINI.md และ mcp_config.json แมป path ถูกต้องตรงกับเครื่องนี้
 
 4. รายงานส่งมอบพร้อมคู่มือตั้งค่า API Keys ส่วนตัวแบบจับมือทำ (Hand-holding Guide):
@@ -93,13 +94,33 @@ chmod +x install.sh
 ```
 
 The installer automatically:
-1. Deploys **153+ S-Tier Skills** into `~/.gemini/config/skills/` (including 50+ Cybersecurity Skills, Semgrep AST Rules, OWASP Top 10)
-2. Deploys **4 Native Antigravity Built-in Skills** and **33 MCP Tool Schema Suites (317 JSON files)** into `~/.gemini/antigravity/`
-3. Configures **Enterprise Project Guardrails** and **4-Layer Git Push Policy** in `~/.gemini/templates/`
+1. Deploys **162+ S-Tier Skills** into `~/.gemini/config/skills/` (including 50+ Cybersecurity Skills, Semgrep AST Rules, OWASP Top 10, REA, x64dbg, Mobile, Stealth-Browser)
+2. Deploys **14+ Native Antigravity Built-in Skills** (`native_swarm`, `run-workflow`, `agy-customizations`, etc.) and **53 MCP Tool Schema Suites** into `~/.gemini/antigravity/`
+3. Configures **Enterprise Project Guardrails**, **4-Layer Git Push Policy**, and the **Auto-Swarm Agent Workflow Template** (`strongerea-ops/Antigravity-Agent-Workflow-with-Auto-Swarm`) in `~/.gemini/templates/`
 4. Installs global cognitive rules (`GEMINI.md`, `AGENTS.md`) and User Persona into `~/.gemini/`
 5. Deploys custom MCP servers (`code-analysis`, `vulnerability-scanner`, `unsplash`, `google-image-search`)
 6. Deploys **Epistemic Lessons Database** (`lessons.db` & 21 UI journey verification manifests)
-7. Generates the active `mcp_config.json` tailored to your local user home directory
+7. Generates the active `mcp_config.json` tailored to your local user home directory (supports `-MergeMcp` to preserve existing custom MCP servers or `-SkipMcp`)
+
+---
+
+## 🤖 Integrated Auto-Swarm Agent Workflow (`templates/agent-workflow-auto-swarm/`)
+
+Bundled directly from [`strongerea-ops/Antigravity-Agent-Workflow-with-Auto-Swarm`](https://github.com/strongerea-ops/Antigravity-Agent-Workflow-with-Auto-Swarm) (GPL-3.0) as a pure-workflow, zero-dependency Python 3.10+ project template:
+- **4-Role Agent Team**: `@lead` (Planner/Triage), `@builder` (Backup + Minimal Diff), `@verifier` (Read-Only QA), `@researcher` (Read-Only Explorer).
+- **3-Tier Auto-Triage & 2-Pool Auto-Swarm**: Tier 0 inline -> Tier 1 `invoke_subagent` (`1–10` files) -> Tier 2 `swarm` (`>= 11` files or `>= 2` disjoint workstreams) with Auto-Effort (`Claude and GPT Models` to `0%` first -> `Gemini Models` fallback).
+- **Rolling 15 Checkpoints & `/handoff` / `/compact` Guard**: Saves 15 rolling snapshots in `.agents/ck/` for $O(1)$ rehydration and prompts at 10–12 turns or `> 300` lines.
+- **Pre-Action Backup, `/approve`, `/no-code` & `/no-detail`**: Blocks protected edits without backup (`.agents/hooks.json`), requires clickable `/approve` before edits, provides `SHA-256` verified `rollback` & 30-day `prune`, and defaults Q&A to concise `/no-code` / `/no-detail`.
+- **1-Command Project Initialization**:
+  ```powershell
+  # Windows (PowerShell)
+  powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.gemini\templates\init-auto-swarm-workflow.ps1" -TargetDir "." -Lang "Thai"
+  ```
+  ```bash
+  # macOS / Linux (Bash)
+  ~/.gemini/templates/init-auto-swarm-workflow.sh "." "English"
+  ```
+  *(Or pass `-WithAutoSwarm` to `init-guardrails.ps1`. Full manuals in `MANUAL_TH.md` and `MANUAL_EN.md`.)*
 
 ---
 
@@ -107,7 +128,7 @@ The installer automatically:
 
 ```
 antigravity-s-tier-core/
-├── skills/                     # 153+ Production-Grade Agent Skills
+├── skills/                     # 162+ Production-Grade Agent Skills
 │   ├── five-source-frontend/   # 5-Source UI sourcing invariant (21st.dev, aceternity, etc.)
 │   ├── stitch/                 # Google Lab's @google/stitch design-first integration
 │   ├── human-dashboard-design/ # Enterprise BI & Admin layouts (Next-Shadcn)
@@ -118,7 +139,7 @@ antigravity-s-tier-core/
 │   ├── code-security/          # Semgrep AST rules (30+ vulnerability scanners)
 │   ├── llm-security/           # OWASP LLM Top 10 & prompt injection defenses
 │   ├── 45+ SecuritySkills/     # Cloud, AppSec, IAM, Network, DevSecOps, Incident Response
-│   └── ... (140+ more)
+│   └── ... (150+ more, incl. anatomy, REA, x64dbg-mcp, mobile-automation, stealth-browser-mcp)
 ├── rules/                      # Global Cognitive Invariants & Rules
 │   ├── GEMINI.md               # S-Tier Master Rules (Godkiller orchestration, UI invariants)
 │   ├── AGENTS.md               # Execution guidelines and invariant constraints
@@ -133,10 +154,16 @@ antigravity-s-tier-core/
 ├── scripts/                    # Helper Tooling & Knowledge Base Synchronization
 │   ├── clone_repos.py          # Parallel cloner for 24 architecture & security repos
 │   └── clone_more_repos.py     # Cloner for 16 agent evaluation & cloud-native repos
-├── templates/                  # Automated Project Guardrails (Self-Scaffolding)
-│   ├── init-guardrails.ps1     # 1-click project onboarding guardrail injector
+├── templates/                  # Automated Project Guardrails & Auto-Swarm Workflow
+│   ├── init-guardrails.ps1     # 1-click project onboarding guardrail injector (-WithAutoSwarm)
+│   ├── init-auto-swarm-workflow.ps1 / .sh # 1-click Auto-Swarm Agent Workflow initializer
+│   ├── agent-workflow-auto-swarm/ # Pure-workflow Auto-Swarm kit (strongerea-ops, GPL-3.0)
+│   │   ├── AGENTS.md           # Project workflow rulebook (<= 24 KB)
+│   │   ├── MANUAL_TH.md / MANUAL_EN.md # Complete Thai & English user manuals
+│   │   ├── .agents/            # 4 agents, 4 skills, 4 rule files, hooks.json, Python scripts
+│   │   └── artifacts/          # User-managed reference records (never auto-deleted)
 │   └── project-guardrails/     # Injected into every new/existing workspace
-│       ├── CLAUDE.md           # Project rules with 24 non-negotiable invariants
+│       ├── CLAUDE.md           # Project rules with non-negotiable invariants
 │       ├── audit-ai-slop.ps1   # Scanner for AI writing & UI slop
 │       ├── audit-mermaid-parity.ps1 # 100% diagram-to-code parity verifier
 │       ├── audit-architecture-boundaries.ps1 # Dependency layer boundary checker
@@ -149,10 +176,10 @@ antigravity-s-tier-core/
 │       ├── mcp-scanner/        # Semgrep & OWASP vulnerability scanner
 │       ├── unsplash-mcp/       # Context-aware authentic photo discovery
 │       └── google-image-search-mcp/ # Technical diagram & product reference search
-├── plugins/                    # Remotion video engineering & rules plugins
+├── plugins/                    # Custom plugins (pm-orchestrator, remotion)
 ├── antigravity-system/         # Native Antigravity Runtime Internals
-│   ├── mcp/                    # 33 Tool suites schemas & instructions (317 JSON files)
-│   ├── builtin/                # 4 Native built-in skills (agy-customizations, etc.)
+│   ├── mcp/                    # 53 Tool suites schemas & instructions
+│   ├── builtin/                # 14+ Native built-in skills (native_swarm, run-workflow, etc.)
 │   ├── bin/                    # Agentapi CLI launcher & webm encoder
 │   └── prompting/              # System prompt augmentations & browser specs
 ├── install.ps1                 # Windows PowerShell Installer (8-step automated setup)

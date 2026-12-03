@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Antigravity S-Tier Configuration Installer (Windows PowerShell)
 .DESCRIPTION
@@ -9,7 +9,8 @@
 
 param (
     [switch]$Force = $false,
-    [switch]$SkipMcp = $false
+    [switch]$SkipMcp = $false,
+    [switch]$MergeMcp = $false
 )
 
 $ErrorActionPreference = "Stop"
@@ -41,7 +42,7 @@ New-Item -ItemType Directory -Path $pluginsDir -Force | Out-Null
 New-Item -ItemType Directory -Path $mcpDir -Force | Out-Null
 
 # 1. Install Skills
-Write-Host "`n[2/6] Installing 98+ S-Tier Skills..." -ForegroundColor Yellow
+Write-Host "`n[2/6] Installing 162+ S-Tier Skills..." -ForegroundColor Yellow
 $srcSkills = Join-Path $repoRoot "skills"
 if (Test-Path $srcSkills) {
     Copy-Item -Path "$srcSkills\*" -Destination $skillsDir -Recurse -Force
@@ -103,7 +104,7 @@ if (-not $SkipMcp) {
 
     if (Test-Path $templateFile) {
         # Backup existing
-        if ((Test-Path $targetMcpConfig) -and (-not $Force)) {
+        if ((Test-Path $targetMcpConfig) -and (-not $Force -or $MergeMcp)) {
             Copy-Item -Path $targetMcpConfig -Destination "$targetMcpConfig.bak" -Force
             Write-Host "  -> Backed up existing mcp_config.json to .bak" -ForegroundColor Cyan
         }
@@ -117,8 +118,23 @@ if (-not $SkipMcp) {
         $escapedMcpDir = $mcpDir.Replace('\', '\\')
         $finalConfig = $finalConfig.Replace("{{USER_HOME}}\\security_repos", $escapedMcpDir)
 
-        $finalConfig | Set-Content -Path $targetMcpConfig -Encoding UTF8
-        Write-Host "  -> Successfully generated active $targetMcpConfig" -ForegroundColor Green
+        if ($MergeMcp -and (Test-Path $targetMcpConfig)) {
+            $existingJson = Get-Content -Path $targetMcpConfig -Raw -Encoding UTF8 | ConvertFrom-Json
+            $templateJson = $finalConfig | ConvertFrom-Json
+            if (-not $existingJson.mcpServers) {
+                $existingJson | Add-Member -MemberType NoteProperty -Name "mcpServers" -Value ([PSCustomObject]@{})
+            }
+            foreach ($prop in $templateJson.mcpServers.PSObject.Properties) {
+                if (-not ($existingJson.mcpServers.PSObject.Properties.Name -contains $prop.Name)) {
+                    $existingJson.mcpServers | Add-Member -MemberType NoteProperty -Name $prop.Name -Value $prop.Value
+                }
+            }
+            $existingJson | ConvertTo-Json -Depth 10 | Set-Content -Path $targetMcpConfig -Encoding UTF8
+            Write-Host "  -> Merged template MCP servers into existing $targetMcpConfig (existing keys preserved)" -ForegroundColor Green
+        } else {
+            $finalConfig | Set-Content -Path $targetMcpConfig -Encoding UTF8
+            Write-Host "  -> Successfully generated active $targetMcpConfig" -ForegroundColor Green
+        }
     }
 }
 
@@ -146,16 +162,17 @@ New-Item -ItemType Directory -Path $agSystemDir -Force | Out-Null
 $srcAgSystem = Join-Path $repoRoot "antigravity-system"
 if (Test-Path $srcAgSystem) {
     Copy-Item -Path "$srcAgSystem\*" -Destination $agSystemDir -Recurse -Force
-    Write-Host "  -> Antigravity MCP tool schemas (46 tool suites) & builtin skills deployed to $agSystemDir" -ForegroundColor Green
+    Write-Host "  -> Antigravity MCP tool schemas (53 tool suites) & builtin skills deployed to $agSystemDir" -ForegroundColor Green
 }
 
 Write-Host "`n==========================================================" -ForegroundColor Green
 Write-Host "  INSTALLATION COMPLETE! ANTIGRAVITY IS NOW S-TIER READY   " -ForegroundColor Green
 Write-Host "==========================================================" -ForegroundColor Green
 Write-Host "What's now active:" -ForegroundColor Cyan
-Write-Host "  [+] 153+ Production Skills (Frontend 5-Source, Stitch, OWASP, SecuritySkills, Semgrep, etc.)"
-Write-Host "  [+] 4 Native Antigravity Built-in Skills (agy-customizations, generative_ui, etc.)"
-Write-Host "  [+] 46 MCP Tool Schema Suites (Godkiller, Canva, Notion, Playwright, Semgrep, etc.)"
+Write-Host "  [+] 162+ Production Skills (Frontend 5-Source, Stitch, OWASP, SecuritySkills, Semgrep, REA, x64dbg, Mobile, Stealth-Browser, etc.)"
+Write-Host "  [+] 14+ Native Antigravity Built-in Skills (agy-customizations, native_swarm, run-workflow, generative_ui, etc.)"
+Write-Host "  [+] 53 MCP Tool Schema Suites (Godkiller, Stitch, Blender, Roblox, Canva, Notion, Playwright, Semgrep, etc.)"
+Write-Host "  [+] Auto-Swarm Agent Workflow Template (templates/agent-workflow-auto-swarm + init-auto-swarm-workflow.ps1)"
 Write-Host "  [+] 4-Layer Git Push Safety Policy (git-push-policy.md)"
 Write-Host "  [+] User Persona (Senior Dev Voice, Cognitive Thinking Reference & Archive)"
 Write-Host "  [+] API Incident Lessons (lessons.db, sprint-1-auth-api-fix, BOLA/BFLA guards)"

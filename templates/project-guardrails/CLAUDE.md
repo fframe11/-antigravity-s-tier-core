@@ -199,3 +199,21 @@ To ensure no UI slop is generated and that the development workflow adheres to a
   2. Present the Stitch output or structural plan to the human.
   3. Only begin writing frontend code once the Stitch design phase is verified.
 - **Parity Checking:** Use stitch sync and stitch audit to verify the coded localhost UI matches the initial Stitch design.
+
+---
+
+## 9. FLOOT CLOUD APP CONNECTOR PROTOCOL (REMOTE SERVERLESS FULL-STACK)
+### Objective
+To govern full-stack cloud application prototyping and development using the remote Floot MCP server (`https://mcp.floot.com/mcp`).
+
+### Core Rules & Operational Invariants
+1. **Serverless Infrastructure & Zero Local Footprint**: Floot hosts all frontend builds (React + TypeScript), serverless API endpoints, PostgreSQL database, authentication, file storage, and email. No local dev server or repository cloning required.
+2. **Build Action Metering Invariant**:
+   - Metered per tool call: 1 build action per read/write action. Free accounts receive 100 actions per rolling 24h.
+   - Cancelled and failed calls never count.
+   - 6 Always-Free Tools (0 build actions consumed): `list_projects`, `get_job_status`, `get_publish_status`, `get_preview_url`, `cancel_request`, `unpublish_app`.
+3. **Credit Invariant**: Only `generate_image` consumes Floot credits (billed to project owner). AI tools cannot purchase plans or spend funds.
+4. **Zero Credential Exposure**: Never send API keys (Stripe, OpenAI, SendGrid) inside chat. Always call `request_external_resource` so the user safely enters credentials on `floot.com`.
+5. **Browser-Only Boundaries**: First mobile app store connection, custom domain DNS completion (1h expiry), and project ZIP download are performed on the `floot.com` web interface.
+6. **Multi-IDE Parity**: Fully wired across Antigravity, Cursor (`~/.cursor/mcp.json`), and Claude Code (`~/.claude.json`) via `npx -y mcp-remote@latest https://mcp.floot.com/mcp`.
+

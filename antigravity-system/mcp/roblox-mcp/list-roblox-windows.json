@@ -1,0 +1,1 @@
+{"name":"list-roblox-windows","description":"List visible Roblox OS windows with PIDs. Use before screenshot-window when multiple Roblox windows may be open.","parameters":{"$schema":"http://json-schema.org/draft-07/schema#","properties":{},"type":"object"}}

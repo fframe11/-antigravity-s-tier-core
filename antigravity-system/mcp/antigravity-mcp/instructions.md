@@ -1,0 +1,3 @@
+Delegate work to a local Antigravity IDE agent instead of doing it inline when the task is large-context, parallelisable, or mechanical.
+
+Typical loop: call list_available_models if you do not already know a live model name, dispatch_gemini_agent to start the job (returns immediately with a job_id), continue your own work, then check_agent_job to collect the result. Always review a subagent's output before applying it to files.

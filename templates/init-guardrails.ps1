@@ -1,9 +1,10 @@
-# ==============================================================================
+﻿# ==============================================================================
 # 🚀 Global Project Guardrails Auto-Scaffolder
 # Installs CLAUDE.md, backup script, autocommit watcher, and CI/CD into ANY project
 # ==============================================================================
 param (
-    [string]$TargetDir = (Get-Location).Path
+    [string]$TargetDir = (Get-Location).Path,
+    [switch]$WithAutoSwarm = $false
 )
 
 $ErrorActionPreference = "Stop"
@@ -125,6 +126,17 @@ $AuditArchDest = Join-Path $TargetDir "audit-architecture-boundaries.ps1"
 if (-not (Test-Path $AuditArchDest)) {
     Copy-Item (Join-Path $TemplateDir "audit-architecture-boundaries.ps1") $AuditArchDest -Force
     Write-Host "[+] Generated audit-architecture-boundaries.ps1 (Architectural Boundary Linter)" -ForegroundColor Green
+}
+
+# 13. Optional Auto-Swarm Agent Workflow Scaffolding
+if ($WithAutoSwarm) {
+    $autoSwarmInit = Join-Path $PSScriptRoot "init-auto-swarm-workflow.ps1"
+    if (-not (Test-Path $autoSwarmInit)) {
+        $autoSwarmInit = Join-Path $userHome ".gemini\templates\init-auto-swarm-workflow.ps1"
+    }
+    if (Test-Path $autoSwarmInit) {
+        & $autoSwarmInit -TargetDir $TargetDir
+    }
 }
 
 Write-Host "==========================================================" -ForegroundColor Green

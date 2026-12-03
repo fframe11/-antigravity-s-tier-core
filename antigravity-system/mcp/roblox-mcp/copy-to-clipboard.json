@@ -1,0 +1,1 @@
+{"name":"copy-to-clipboard","description":"Copies the provided text or Luau script string directly to the host OS clipboard (Windows clip.exe).","parameters":{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"content":{"description":"Text or script code to copy to clipboard.","type":"string"}},"required":["content"],"type":"object"}}

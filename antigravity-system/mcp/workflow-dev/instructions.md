@@ -1,0 +1,1 @@
+Startup role is dev. Tools cannot change roles, execution commands or workspaces. PM releases work; Lead reviews; DEV implements.

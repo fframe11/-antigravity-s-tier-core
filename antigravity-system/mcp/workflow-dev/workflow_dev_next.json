@@ -1,0 +1,1 @@
+{"name":"workflow_dev_next","description":"Claim one PM-released task for this exact workspace. Implement it inside the official Antigravity client. Empty inbox does not authorize autonomous polling or new work.","parameters":{"additionalProperties":false,"properties":{},"required":[],"type":"object"}}

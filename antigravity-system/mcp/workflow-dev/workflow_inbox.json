@@ -1,0 +1,1 @@
+{"name":"workflow_inbox","description":"Read only this startup role's durable mailbox.","parameters":{"additionalProperties":false,"properties":{"after":{"minimum":0,"type":"integer"},"limit":{"maximum":100,"minimum":1,"type":"integer"}},"required":[],"type":"object"}}
