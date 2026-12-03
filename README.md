@@ -1,6 +1,6 @@
 # Antigravity S-Tier: Enterprise AI Agent Ecosystem
 
-> **The Definitive Configuration, 161+ Skills Registry, 47 MCP Tool Schema Suites, Machine-Global Auto-Swarm Agent Workflow, and Guardrail Engine for Google Antigravity.**  
+> **The Definitive Configuration, 161+ Skills Registry, 46 MCP Tool Schema Suites, Machine-Global Auto-Swarm Agent Workflow, and Guardrail Engine for Google Antigravity.**  
 > Transform standard Antigravity into an elite Principal DevSecOps & Enterprise Full-Stack AI Engineer.
 
 ---
@@ -22,7 +22,7 @@
 2. ปรับแต่ง Path ให้ตรงกับเครื่องปัจจุบันโดยอัตโนมัติ (Zero Hardcoded Paths):
    - สคริปต์จะแปลง Path ทั้งหมดใน GEMINI.md, AGENTS.md, และ mcp_config.json ให้แมปตรงกับ User Profile ของเครื่องนี้อัตโนมัติ ห้ามมี path ชี้ไปที่เครื่องเดิมหรือ username อื่น
    - ติดตั้ง 160+ S-Tier Skills (Frontend 5-Source, Stitch, Human Dashboard, OWASP, Security Hardening, REA, x64dbg, Mobile, Stealth-Browser, etc.) ลงใน ~/.gemini/config/skills/
-   - ติดตั้ง 47 MCP Tool Schema Suites และ 14+ Built-in Skills (รวม native_swarm, run-workflow) ลงใน ~/.gemini/antigravity/
+   - ติดตั้ง 46 MCP Tool Schema Suites และ 14+ Built-in Skills (รวม native_swarm, run-workflow) ลงใน ~/.gemini/antigravity/
    - ติดตั้ง Auto-Swarm Agent Workflow Template (จาก strongerea-ops/Antigravity-Agent-Workflow-with-Auto-Swarm) ลงใน ~/.gemini/templates/agent-workflow-auto-swarm/ พร้อมสคริปต์ init-auto-swarm-workflow.ps1 / .sh
    - ติดตั้ง User Persona (เสียงวิศวกรอาวุโสสมจริง), กฎ Universal Bot Template Ban, และ 4-Layer Git Push Policy
    - ซิงค์บทเรียนข้อผิดพลาดระบบ (lessons.db / 21 UI journey manifests) เข้าสู่ godkiller_data
@@ -84,7 +84,7 @@ chmod +x install.sh
 
 The installer automatically:
 1. Deploys **160+ S-Tier Skills** into `~/.gemini/config/skills/` (including 50+ Cybersecurity Skills, Semgrep AST Rules, OWASP Top 10, REA, x64dbg, Mobile, Stealth-Browser)
-2. Deploys **14+ Native Antigravity Built-in Skills** (`native_swarm`, `run-workflow`, `agy-customizations`, etc.) and **47 MCP Tool Schema Suites** into `~/.gemini/antigravity/`
+2. Deploys **14+ Native Antigravity Built-in Skills** (`native_swarm`, `run-workflow`, `agy-customizations`, etc.) and **46 MCP Tool Schema Suites** into `~/.gemini/antigravity/`
 3. Configures **Enterprise Project Guardrails**, **4-Layer Git Push Policy**, and the **Auto-Swarm Agent Workflow Template** (`strongerea-ops/Antigravity-Agent-Workflow-with-Auto-Swarm`) in `~/.gemini/templates/`
 4. Installs global cognitive rules (`GEMINI.md`, `AGENTS.md`) and User Persona into `~/.gemini/`
 5. Deploys custom MCP servers (`code-analysis`, `vulnerability-scanner`, `godkiller_mcp`)
@@ -170,7 +170,7 @@ antigravity-s-tier-core/
 │       └── mcp-scanner/        # Semgrep & OWASP vulnerability scanner
 ├── plugins/                    # Custom plugins (pm-orchestrator)
 ├── antigravity-system/         # Native Antigravity Runtime Internals
-│   ├── mcp/                    # 47 Tool suites schemas & instructions
+│   ├── mcp/                    # 46 Tool suites schemas & instructions
 │   ├── builtin/                # 14+ Native built-in skills (native_swarm, run-workflow, etc.)
 │   ├── bin/                    # Agentapi CLI launcher & webm encoder
 │   └── prompting/              # System prompt augmentations & browser specs
@@ -225,7 +225,6 @@ The model is strictly prohibited from outputting robotic time tags and template 
 | `sqlite-mock` / `redis-cache-mock` | Python | Fast in-memory database and caching simulation |
 | `notion` | Remote SSE | Knowledge base search, documentation sync, and task management |
 | `docker-manager` | NPX | Docker container inspection, log analysis, and lifecycle control |
-| `tradingview` | NPX | Market data analysis, crypto/stock/forex screening, and technical indicators |
 
 ---
 

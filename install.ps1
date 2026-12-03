@@ -179,7 +179,7 @@ New-Item -ItemType Directory -Path $agSystemDir -Force | Out-Null
 $srcAgSystem = Join-Path $repoRoot "antigravity-system"
 if (Test-Path $srcAgSystem) {
     Copy-Item -Path "$srcAgSystem\*" -Destination $agSystemDir -Recurse -Force
-    Write-Host "  -> Antigravity MCP tool schemas (47 tool suites) & builtin skills deployed to $agSystemDir" -ForegroundColor Green
+    Write-Host "  -> Antigravity MCP tool schemas (46 tool suites) & builtin skills deployed to $agSystemDir" -ForegroundColor Green
 }
 
 Write-Host "`n==========================================================" -ForegroundColor Green
@@ -188,7 +188,7 @@ Write-Host "==========================================================" -Foregro
 Write-Host "What's now active:" -ForegroundColor Cyan
 Write-Host "  [+] 161+ Production Skills (Frontend 5-Source, Stitch, OWASP, SecuritySkills, Semgrep, REA, x64dbg, Mobile, Stealth-Browser, Auto-Swarm, etc.)"
 Write-Host "  [+] 15 Native Antigravity Built-in Skills (agy-customizations, native_swarm, run-workflow, generative_ui, etc.)"
-Write-Host "  [+] 47 MCP Tool Schema Suites (Godkiller, Stitch, Notion, Playwright, Semgrep, etc.)"
+Write-Host "  [+] 46 MCP Tool Schema Suites (Godkiller, Stitch, Notion, Playwright, Semgrep, etc.)"
 Write-Host "  [+] Machine-Global Workflow Scripts (~/.gemini/scripts/global_workflow_ops.py) + On-Demand Docs (~/.gemini/docs/references/)"
 Write-Host "  [+] Auto-Swarm Agent Workflow Template (templates/agent-workflow-auto-swarm + init-auto-swarm-workflow.ps1)"
 Write-Host "  [+] 4-Layer Git Push Safety Policy (git-push-policy.md)"
