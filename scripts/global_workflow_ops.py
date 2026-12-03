@@ -50,6 +50,17 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def safe_resolve_under(base: Path, rel_path: str) -> Path:
+    """Resolve a relative manifest path and enforce containment inside base."""
+    candidate = (base / rel_path).resolve()
+    base_resolved = base.resolve()
+    try:
+        candidate.relative_to(base_resolved)
+    except ValueError as exc:
+        raise ValueError(f"Path escapes base directory: {rel_path}") from exc
+    return candidate
+
+
 def resolve_state_root(project_dir: Path, state_home: Path | None = None) -> Path:
     resolved = project_dir.resolve()
     key = hashlib.sha256(str(resolved).lower().encode("utf-8")).hexdigest()[:12]
@@ -157,14 +168,19 @@ def cmd_rollback(args: argparse.Namespace) -> int:
         return 1
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    files_root = (backup_dir / "files").resolve()
     restore_count = 0
     remove_count = 0
     for entry in manifest.get("entries", []):
         rel_path = entry["path"]
-        target = (project_dir / rel_path).resolve()
+        try:
+            target = safe_resolve_under(project_dir, rel_path)
+            src = safe_resolve_under(files_root, rel_path)
+        except ValueError as exc:
+            print(f"[Error] {exc}", file=sys.stderr)
+            return 1
         status = entry.get("status")
         if status == "backed_up":
-            src = backup_dir / "files" / rel_path
             if not src.exists():
                 print(f"[Error] Missing backup file: {src}", file=sys.stderr)
                 return 1
@@ -199,11 +215,16 @@ def cmd_diff(args: argparse.Namespace) -> int:
         return 0
     latest = backups[-1]
     manifest = json.loads((latest / "manifest.json").read_text(encoding="utf-8"))
+    files_root = (latest / "files").resolve()
     diff_lines: list[str] = []
     for entry in manifest.get("entries", []):
         rel = entry["path"]
-        cur = project_dir / rel
-        old = latest / "files" / rel
+        try:
+            cur = safe_resolve_under(project_dir, rel)
+            old = safe_resolve_under(files_root, rel)
+        except ValueError as exc:
+            print(f"[Error] {exc}", file=sys.stderr)
+            return 1
         old_lines = old.read_text(encoding="utf-8", errors="replace").splitlines(keepends=True) if old.exists() else []
         cur_lines = cur.read_text(encoding="utf-8", errors="replace").splitlines(keepends=True) if cur.exists() else []
         diff_lines.extend(difflib.unified_diff(old_lines, cur_lines, fromfile=f"a/{rel}", tofile=f"b/{rel}", n=1))

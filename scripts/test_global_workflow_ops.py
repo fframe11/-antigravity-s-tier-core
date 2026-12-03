@@ -56,6 +56,25 @@ class TestGlobalWorkflowOps(unittest.TestCase):
             ctx = json.loads((proj_state / "ck" / "context.json").read_text(encoding="utf-8"))
             self.assertEqual(ctx["status"], "HANDOFF_READY")
 
+    def test_rollback_rejects_path_traversal_in_manifest(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            proj = root / "sample_proj"
+            state = root / "state_home"
+            proj.mkdir()
+            (proj / "app.py").write_text("ok\n", encoding="utf-8")
+            self.run_cli(proj, state, "backup", "--topic", "safe", "app.py")
+            proj_state = next(state.iterdir())
+            bak_dir = next((proj_state / "backup").iterdir())
+            manifest_path = bak_dir / "manifest.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            manifest["entries"][0]["path"] = "../../outside.txt"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+            rb_res = self.run_cli(proj, state, "rollback", "--backup", bak_dir.name, "--apply")
+            self.assertNotEqual(rb_res.returncode, 0)
+            self.assertIn("Path escapes base directory", rb_res.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
